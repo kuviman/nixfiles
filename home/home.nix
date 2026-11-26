@@ -148,7 +148,7 @@
             family = "MonaspiceKr Nerd Font";
             style = "Italic";
           };
-          size = 16;
+          size = 24;
         };
         window = {
           opacity = 0.95;
