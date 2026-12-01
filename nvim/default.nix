@@ -57,6 +57,7 @@ pkgs.wrapNeovim pkgs.neovim-unwrapped {
         telescope-nvim
         which-key-nvim
         rustaceanvim
+        lean-nvim
         nvim-surround
         nvim-treesitter.withAllGrammars
         nvim-treesitter-context
