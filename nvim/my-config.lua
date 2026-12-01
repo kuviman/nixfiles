@@ -442,6 +442,9 @@ vim.keymap.set('n', '<leader>F',
     end,
     { desc = "Format file" })
 
+vim.g.lean_config = { mappings = true }
+require("lean").setup {}
+
 vim.g.rustaceanvim = {
     -- Plugin configuration
     tools = {
