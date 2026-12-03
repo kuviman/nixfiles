@@ -149,6 +149,35 @@ hl.bind(mainMod .. " + SHIFT + G",
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pin())
 hl.bind(mainMod .. " + C", hl.dsp.window.center())
 
+hl.config({
+    cursor = {
+        zoom_disable_aa = true
+    }
+})
+-- https://wiki.hypr.land/configuring/code-snippets/#windows-magnifier-like-cursor-zoom
+local MAX_ZOOM = 4
+local MIN_ZOOM = 1
+local ZOOM_TOGGLE_VALUE = 2
+local function zoom(offset)
+    local current = hl.get_config("cursor.zoom_factor")
+    if offset then
+        current = current + offset
+    else
+        if current == 1 then
+            current = ZOOM_TOGGLE_VALUE
+        else
+            current = 1
+        end
+    end
+    if current < MIN_ZOOM then current = MIN_ZOOM end
+    if current > MAX_ZOOM then current = MAX_ZOOM end
+
+    hl.config({ cursor = { zoom_factor = current } })
+end
+hl.bind(mainMod .. " + Z", zoom)
+hl.bind(mainMod .. " + Minus", function() zoom(-0.5) end)
+hl.bind(mainMod .. " + Equal", function() zoom(0.5) end)
+
 for i = 1, 10 do
     hl.bind(mainMod .. " + " .. tostring(i % 10), hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. tostring(i % 10), hl.dsp.window.move({ workspace = i }))
