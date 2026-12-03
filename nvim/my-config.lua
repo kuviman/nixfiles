@@ -369,6 +369,16 @@ vim.lsp.enable('zls')
 vim.lsp.enable('ocamllsp')
 vim.lsp.enable('pyright')
 
+-- Ante
+vim.lsp.config("ante", {
+    cmd = { "ante-ls" },
+    filetypes = { "ante" },
+    reuse_client = function(client)
+        return client.name == "ante"
+    end,
+})
+vim.lsp.enable("ante")
+
 -- Kast
 vim.lsp.config("kast", {
     cmd = { "kast", "lsp" },

@@ -64,7 +64,25 @@ pkgs.wrapNeovim pkgs.neovim-unwrapped {
         haskell-tools-nvim
         dressing-nvim
         cellular-automaton-nvim
-        (pkgs.vimUtils.buildVimPlugin { name = "kast.nvim"; src = pkgs.fetchFromGitea { domain = "codeberg.org"; owner = "reym"; repo = "kast.nvim"; rev = "9ab1660615a6f0f2e34b8e3d475245e626db52d1"; hash = "sha256-0tIP6raUfLSNh2J5qjoa6i0UxOQtTMsNQkR1KM+WvjQ="; }; })
+        (pkgs.vimUtils.buildVimPlugin {
+          name = "kast.nvim";
+          src = pkgs.fetchFromGitea {
+            domain = "codeberg.org";
+            owner = "reym";
+            repo = "kast.nvim";
+            rev = "9ab1660615a6f0f2e34b8e3d475245e626db52d1";
+            hash = "sha256-0tIP6raUfLSNh2J5qjoa6i0UxOQtTMsNQkR1KM+WvjQ=";
+          };
+        })
+        (pkgs.vimUtils.buildVimPlugin {
+          name = "kast.nvim";
+          src = pkgs.fetchFromGitHub {
+            owner = "jfecher";
+            repo = "ante.vim";
+            rev = "0eefe7d4c177b9fba5628c44dbbcc71c839604df";
+            hash = "sha256-CIOT2yAR74uf8znTpBnl7ZBQnLwk/Le7BYUqfNLMJDw=";
+          };
+        })
       ];
       opt = [
         vim-visual-multi
