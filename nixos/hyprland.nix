@@ -23,6 +23,7 @@
       wayfreeze
       grim
       wofi
+      wofi-emoji
       pavucontrol
       wf-recorder
     ];
