@@ -154,6 +154,7 @@ hl.config({
         zoom_disable_aa = true
     }
 })
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 2, bezier = "myBezier" })
 -- https://wiki.hypr.land/configuring/code-snippets/#windows-magnifier-like-cursor-zoom
 local MAX_ZOOM = 4
 local MIN_ZOOM = 1
