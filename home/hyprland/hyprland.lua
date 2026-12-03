@@ -151,7 +151,9 @@ hl.bind(mainMod .. " + C", hl.dsp.window.center())
 
 hl.config({
     cursor = {
-        zoom_disable_aa = true
+        zoom_disable_aa = true,
+        zoom_detached_camera = false,
+        zoom_rigid = true,
     }
 })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 2, bezier = "myBezier" })
