@@ -373,11 +373,18 @@ vim.lsp.enable('pyright')
 vim.lsp.config("ante", {
     cmd = { "ante-ls" },
     filetypes = { "ante" },
-    reuse_client = function(client)
-        return client.name == "ante"
+    root_dir = function(filename)
+        return util.root_pattern(unpack(root_files))(filename) or util.path.dirname(filename)
     end,
 })
 vim.lsp.enable("ante")
+
+-- racket
+vim.lsp.config("racket", {
+    cmd = { "racket", "--lib", "racket-langserver" },
+    filetypes = { "racket", "scheme" },
+})
+vim.lsp.enable("racket")
 
 -- Kast
 vim.lsp.config("kast", {
