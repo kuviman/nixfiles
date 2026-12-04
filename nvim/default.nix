@@ -83,6 +83,7 @@ pkgs.wrapNeovim pkgs.neovim-unwrapped {
             hash = "sha256-CIOT2yAR74uf8znTpBnl7ZBQnLwk/Le7BYUqfNLMJDw=";
           };
         })
+        conjure
       ];
       opt = [
         vim-visual-multi
