@@ -383,8 +383,21 @@ vim.lsp.enable("ante")
 vim.lsp.config("racket", {
     cmd = { "racket", "--lib", "racket-langserver" },
     filetypes = { "racket", "scheme" },
+    reuse_client = function(client)
+        return client.name == "racket"
+    end,
 })
 vim.lsp.enable("racket")
+
+-- scala
+vim.lsp.config("scala", {
+    cmd = { "metals" },
+    filetypes = { "scala" },
+    reuse_client = function(client)
+        return client.name == "scala"
+    end,
+})
+vim.lsp.enable("scala")
 
 -- Kast
 vim.lsp.config("kast", {
