@@ -399,6 +399,16 @@ vim.lsp.config("scala", {
 })
 vim.lsp.enable("scala")
 
+-- futhark
+vim.lsp.config("futhark", {
+    cmd = { "futhark", "lsp" },
+    filetypes = { "fut", "futhark" },
+    reuse_client = function(client)
+        return client.name == "futhark"
+    end,
+})
+vim.lsp.enable("futhark")
+
 -- Kast
 vim.lsp.config("kast", {
     cmd = { "kast", "lsp" },
