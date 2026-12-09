@@ -412,7 +412,7 @@ vim.lsp.enable("futhark")
 -- asm
 vim.lsp.config("asm", {
     cmd = { "asm-lsp" },
-    filetypes = { "asm" },
+    filetypes = { "asm", "vmasm" },
     reuse_client = function(client)
         return client.name == "asm"
     end,
