@@ -416,6 +416,7 @@ vim.lsp.config("asm", {
     reuse_client = function(client)
         return client.name == "asm"
     end,
+    root_markers = { ".asm-lsp.toml" },
 })
 vim.lsp.enable("asm")
 
