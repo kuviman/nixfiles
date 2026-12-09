@@ -414,18 +414,20 @@ vim.lsp.config("futhark", {
 vim.lsp.enable("futhark")
 
 -- asm
-null_ls.register({
-    name = "nasmfmt",
-    method = null_ls.methods.FORMATTING,
-    filetypes = { "asm", "nasm" },
-    generator = null_helpers.formatter_factory({
-        command = "nasmfmt",
-        args = { "$FILENAME" },
-        on_output = function() end,
-        to_temp_file = true,
-        from_temp_file = true,
+if false then
+    null_ls.register({
+        name = "nasmfmt",
+        method = null_ls.methods.FORMATTING,
+        filetypes = { "asm", "nasm" },
+        generator = null_helpers.formatter_factory({
+            command = "nasmfmt",
+            args = { "$FILENAME" },
+            on_output = function() end,
+            to_temp_file = true,
+            from_temp_file = true,
+        })
     })
-})
+end
 vim.lsp.config("asm", {
     cmd = { "asm-lsp" },
     filetypes = { "asm", "vmasm", "nasm" },
