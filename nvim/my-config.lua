@@ -330,6 +330,10 @@ cmp.setup.cmdline(':', {
 })
 
 -- Setup language servers.
+local null_ls = require("null-ls")
+null_ls.setup({})
+local null_helpers = require("null-ls.helpers")
+
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 vim.lsp.enable('html')
 vim.lsp.enable('jsonls')
@@ -410,6 +414,18 @@ vim.lsp.config("futhark", {
 vim.lsp.enable("futhark")
 
 -- asm
+null_ls.register({
+    name = "nasmfmt",
+    method = null_ls.methods.FORMATTING,
+    filetypes = { "asm", "nasm" },
+    generator = null_helpers.formatter_factory({
+        command = "nasmfmt",
+        args = { "$FILENAME" },
+        on_output = function() end,
+        to_temp_file = true,
+        from_temp_file = true,
+    })
+})
 vim.lsp.config("asm", {
     cmd = { "asm-lsp" },
     filetypes = { "asm", "vmasm", "nasm" },

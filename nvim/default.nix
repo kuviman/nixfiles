@@ -63,6 +63,7 @@ pkgs.wrapNeovim pkgs.neovim-unwrapped {
         nvim-treesitter-context
         haskell-tools-nvim
         dressing-nvim
+        none-ls-nvim
         cellular-automaton-nvim
         (pkgs.vimUtils.buildVimPlugin {
           name = "kast.nvim";
