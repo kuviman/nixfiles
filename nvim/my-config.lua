@@ -906,3 +906,5 @@ dap.configurations.asm = {
 dap.configurations.nasm = {
     dap_configurations.gdb,
 }
+
+require("dapui").setup()
