@@ -875,3 +875,34 @@ end
 vim.keymap.set("n", "td",
     toggle_show_diagnostic,
     { desc = "Toggle show diagnostics" })
+
+-- daps
+-- https://github.com/mfussenegger/nvim-dap
+local dap = require("dap")
+dap.adapters.gdb = {
+    type = "executable",
+    command = "gdb",
+    args = { "--interpreter=dap", "--eval-command", "set print pretty on" }
+}
+local dap_configurations = {
+    gdb = {
+        name = "GDB Launch",
+        type = "gdb",
+        request = "launch",
+        program = function()
+            return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+        end,
+        args = {}, -- provide arguments if needed
+        cwd = "${workspaceFolder}",
+        stopAtBeginningOfMainSubprogram = false,
+    },
+}
+dap.configurations.c = {
+    dap_configurations.gdb,
+}
+dap.configurations.asm = {
+    dap_configurations.gdb,
+}
+dap.configurations.nasm = {
+    dap_configurations.gdb,
+}

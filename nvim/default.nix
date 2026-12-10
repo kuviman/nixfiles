@@ -28,6 +28,7 @@ pkgs.wrapNeovim pkgs.neovim-unwrapped {
       start = [
         (singleLuaPlugin { path = ./my-colorscheme.lua; })
         (singleLuaPlugin { path = ./my-config.lua; main = true; })
+        nvim-dap
         vim-abolish
         onedark-nvim
         vim-fugitive
