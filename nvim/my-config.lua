@@ -438,6 +438,8 @@ vim.lsp.config("asm", {
 })
 vim.lsp.enable("asm")
 
+vim.lsp.enable("wasm_language_tools")
+
 -- Kast
 vim.lsp.config("kast", {
     cmd = { "kast", "lsp" },
