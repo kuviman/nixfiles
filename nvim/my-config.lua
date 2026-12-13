@@ -440,6 +440,20 @@ vim.lsp.enable("asm")
 
 vim.lsp.enable("wasm_language_tools")
 
+vim.filetype.add({
+    extension = {
+        flix = "flix",
+    },
+})
+vim.lsp.config("flix", {
+    cmd = { "flix", "lsp" },
+    filetypes = { "flix" },
+    reuse_client = function(client)
+        return client.name == "flix"
+    end,
+})
+vim.lsp.enable("flix")
+
 -- Kast
 vim.lsp.config("kast", {
     cmd = { "kast", "lsp" },
